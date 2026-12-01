@@ -8,6 +8,7 @@
  */
 
 #include <stdio.h>
+#include <cmath>
 #include <vector>
 #include <iostream>
 
@@ -43,12 +44,16 @@ TEST_F(HunterV1CommandTest, MotionLinearCommandTest) {
   }
 }
 
+// Example 2 in the notes of table 3.3, docs/protocol_v1/HUNTER用户手册.pdf:
+// an inner steering angle of 2.55 deg is 10 % of the 25.5 deg full scale.
+// The SDK takes the angle in radians.
 TEST_F(HunterV1CommandTest, MotionAngularCommandTest) {
   AgxMessage msg;
 
   msg.type = AgxMsgMotionCommandV1;
   msg.body.v1_motion_command_msg.linear = 0.0;
-  msg.body.v1_motion_command_msg.angular = 2.55;
+  msg.body.v1_motion_command_msg.angular = 2.55 * M_PI / 180.0;
+  msg.body.v1_motion_command_msg.lateral = 0.0;
 
   parser.EncodeMessage(&msg, &frame);
 
@@ -61,6 +66,22 @@ TEST_F(HunterV1CommandTest, MotionAngularCommandTest) {
     // printf("expecting: %x, getting: %x\n", expected_data[i], frame.data[i]);
     ASSERT_EQ(frame.data[i], expected_data[i]);
   }
+}
+
+// Table 3.3 limits byte [3] to (-100, 100): angles beyond full scale saturate.
+TEST_F(HunterV1CommandTest, MotionAngularCommandSaturationTest) {
+  AgxMessage msg;
+  msg.type = AgxMsgMotionCommandV1;
+  msg.body.v1_motion_command_msg.linear = 0.0;
+  msg.body.v1_motion_command_msg.lateral = 0.0;
+
+  msg.body.v1_motion_command_msg.angular = 1.0;  // rad, above full scale
+  parser.EncodeMessage(&msg, &frame);
+  ASSERT_EQ(frame.data[3], 0x64);  // 100 %
+
+  msg.body.v1_motion_command_msg.angular = -1.0;
+  parser.EncodeMessage(&msg, &frame);
+  ASSERT_EQ(frame.data[3], 0x9c);  // -100 %
 }
 
 TEST_F(HunterV1CommandTest, ValueSetCommandTest) {

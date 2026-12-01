@@ -18,7 +18,7 @@ using the packages.
 ### Software environments
 
 * Architecture: x86_64/arm64
-* OS: Ubuntu 18.04/20.04/22.04
+* OS: Ubuntu 18.04/20.04/22.04/24.04
 * ROS: Melodic/Noetic/Foxy/Humble
 
 It should also work in other similar Linux environments but only the above listed environments are regularly tested.

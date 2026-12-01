@@ -3,18 +3,40 @@ name: Cpp
 on:
   push:
   pull_request:
-    branches: 
+    branches:
       - main
 
 jobs:
   build:
     strategy:
+      fail-fast: false
       matrix:
-        os: [ ubuntu-22.04, ubuntu-20.04 ]
+        os: [ ubuntu-22.04, ubuntu-24.04 ]
     runs-on: ${{ matrix.os }}
     steps:
     - uses: actions/checkout@v4
+      with:
+        submodules: recursive
     - name: Install dependencies
-      run: sudo apt-get install -y build-essential cmake libasio-dev
+      run: sudo apt-get update && sudo apt-get install -y build-essential cmake libasio-dev
     - name: Build and pack
-      run: mkdir build && cd build && cmake -DBUILD_TESTS=ON .. && cmake --build . && cpack    
+      run: mkdir build && cd build && cmake -DBUILD_TESTING=ON .. && cmake --build . && cpack
+    - name: Run unit tests
+      run: ./build/bin/utests
+
+  # GitHub-hosted ubuntu-20.04 runners are retired; build 20.04 in a container.
+  build-focal:
+    runs-on: ubuntu-24.04
+    container: ubuntu:20.04
+    env:
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+    - name: Install dependencies
+      run: apt-get update && apt-get install -y git build-essential cmake libasio-dev
+    - uses: actions/checkout@v4
+      with:
+        submodules: recursive
+    - name: Build and pack
+      run: mkdir build && cd build && cmake -DBUILD_TESTING=ON .. && cmake --build . && cpack
+    - name: Run unit tests
+      run: ./build/bin/utests
