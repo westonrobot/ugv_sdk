@@ -6,9 +6,6 @@
 - [ ] Give `include/ugv_sdk/mobile_robot/hunter_robot.hpp:11` its own header guard; it reuses `SCOUT_ROBOT_HPP`. Verified: a file that includes `scout_robot.hpp` then `hunter_robot.hpp` fails with "'HunterRobot' is not a member of 'westonrobot'".
 - [ ] Assign angular velocity in the side-slip branch of `RangerMiniV1Base::GetRobotState()` (`include/ugv_sdk/details/robot_base/ranger_base.hpp:194`). The statement `state.motion_state.angular_velocity;` has no effect, so the field returns indeterminate memory. Found by `-Wunused-value`; the intended sign is unknown.
 - [ ] Value-initialize `core_state_msgs_` and `actuator_state_msgs_` in `include/ugv_sdk/details/robot_base/agilex_base.hpp`. Reads before the first frame return indeterminate memory, the defect fixed for the common sensor group in 1c5b66e. Found by code reading.
-- [~] Fix the stale `HunterV1CommandTest.MotionAngularCommandTest` (PR #68). It reproduces example 2 of `docs/protocol_v1/HUNTER用户手册.pdf` (table 3.3 notes) but commands 2.55 as radians, written when the limit was in degrees.
-- [~] Make CI build and run the unit tests (PR #68). `.github/workflows/standalone-ci.yml:20` passes `-DBUILD_TESTS=ON`, but the option is `BUILD_TESTING` (`CMakeLists.txt:11`), and no step runs `utests`. Verified by reading both files.
-- [~] Make the ROS CI jobs build the commit under test (PR #68). `.github/workflows/ros-ci.yml:28,45,62` run `git clone` of the default branch, so a pull request's ROS jobs build `main`. Verified by reading the workflow.
 - [ ] Fix the Ranger Mini 1.0 note in `README.md:46`. It names `class RangerMiniV1Robot`, which does not exist; the API is `RangerRobot(RangerRobot::Variant::kRangerMiniV1)`. Verified by grep.
 
 ## Follow-ups
