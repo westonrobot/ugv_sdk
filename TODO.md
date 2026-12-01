@@ -8,6 +8,7 @@
 - [ ] Value-initialize `core_state_msgs_` and `actuator_state_msgs_` in `include/ugv_sdk/details/robot_base/agilex_base.hpp`. Reads before the first frame return indeterminate memory, the defect fixed for the common sensor group in 1c5b66e. Found by code reading.
 - [ ] Resolve the failing `HunterV1CommandTest.MotionAngularCommandTest` (`test/unit_tests/utest_hunter_v1_command.cpp:62`). It commands 2.55 rad/s, expects 10 % (`0x0a`), and gets 100 % (`0x64`) because `HunterV1Limits::max_angular` is 0.444. Either the test or the limit is wrong. Verified failing on main 58436e9.
 - [ ] Make CI build and run the unit tests. `.github/workflows/standalone-ci.yml:20` passes `-DBUILD_TESTS=ON`, but the option is `BUILD_TESTING` (`CMakeLists.txt:11`), and no step runs `utests`. Verified by reading both files.
+- [ ] Make the ROS CI jobs build the commit under test. `.github/workflows/ros-ci.yml:28,45,62` run `git clone` of the default branch, so a pull request's ROS jobs build `main`. Verified by reading the workflow.
 - [ ] Fix the Ranger Mini 1.0 note in `README.md:46`. It names `class RangerMiniV1Robot`, which does not exist; the API is `RangerRobot(RangerRobot::Variant::kRangerMiniV1)`. Verified by grep.
 
 ## Follow-ups
