@@ -10,6 +10,7 @@
 #ifndef RANGER_BASE_HPP
 #define RANGER_BASE_HPP
 
+#include <cmath>
 #include <cstdint>
 #include <mutex>
 #include <string>
