@@ -12,7 +12,8 @@ mark_as_advanced(
 # add unit tests
 add_executable(utests 
     unit_tests/utest_scout_v1_command.cpp
-    unit_tests/utest_hunter_v1_command.cpp)
+    unit_tests/utest_hunter_v1_command.cpp
+    unit_tests/utest_bms_state.cpp)
 target_link_libraries(utests PRIVATE gtest gmock gtest_main ${PROJECT_NAME})
 get_target_property(PRIVATE_HEADERS ${PROJECT_NAME} INCLUDE_DIRECTORIES)
 target_include_directories(utests PRIVATE ${PRIVATE_HEADERS})

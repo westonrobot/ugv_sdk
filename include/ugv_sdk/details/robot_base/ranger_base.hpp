@@ -10,6 +10,7 @@
 #ifndef RANGER_BASE_HPP
 #define RANGER_BASE_HPP
 
+#include <cmath>
 #include <cstdint>
 #include <mutex>
 #include <string>
@@ -104,6 +105,7 @@ class RangerBase : public AgilexBase<ProtocolV2Parser>, public RangerInterface {
         common_sensor.bms_basic_state.battery_soh;
     ranger_bms.bms_basic_state.temperature =
         common_sensor.bms_basic_state.temperature;
+    ranger_bms.bms_extend_state = common_sensor.bms_extend_state;
 
     return ranger_bms;
   }
@@ -130,6 +132,7 @@ class RangerMiniV2Base : public RangerBase {
         common_sensor.bms_basic_state.battery_soh;
     ranger_bms.bms_basic_state.temperature =
         common_sensor.bms_basic_state.temperature;
+    ranger_bms.bms_extend_state = common_sensor.bms_extend_state;
 
     return ranger_bms;
   }

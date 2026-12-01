@@ -45,6 +45,8 @@ struct ActuatorStateMsgGroup {
 };
 
 struct CommonSensorStateMsgGroup {
+  // Arrival time of the last BMS basic frame; a BMS extended frame does not
+  // update it.
   SdkTimePoint time_stamp;
   BmsBasicMessage bms_basic_state;
   BmsExtendedMessage bms_extend_state;
@@ -205,7 +207,8 @@ class AgilexBase : public RobotCommonInterface {
 
   /* feedback group 3: common sensor */
   std::mutex common_sensor_state_mtx_;
-  CommonSensorStateMsgGroup common_sensor_state_msgs_;
+  // Value-initialized: reads before the first BMS frame return zeros.
+  CommonSensorStateMsgGroup common_sensor_state_msgs_{};
 
   std::mutex version_str_buf_mtx_;
   std::string version_string_buffer_;
