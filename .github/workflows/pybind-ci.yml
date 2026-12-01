@@ -3,20 +3,36 @@ name: Pybind
 on:
   push:
   pull_request:
-    branches: 
+    branches:
       - main
 
 jobs:
   build:
     strategy:
+      fail-fast: false
       matrix:
-        os: [ ubuntu-22.04, ubuntu-20.04 ]
+        os: [ ubuntu-22.04, ubuntu-24.04 ]
     runs-on: ${{ matrix.os }}
     steps:
     - uses: actions/checkout@v4
       with:
         submodules: recursive
     - name: Install dependencies
-      run: sudo apt-get install -y build-essential cmake libasio-dev python3-dev
+      run: sudo apt-get update && sudo apt-get install -y build-essential cmake libasio-dev python3-dev python3-setuptools
     - name: Build python package
-      run: python setup.py build_ext --inplace
+      run: python3 setup.py build_ext --inplace
+
+  # GitHub-hosted ubuntu-20.04 runners are retired; build 20.04 in a container.
+  build-focal:
+    runs-on: ubuntu-24.04
+    container: ubuntu:20.04
+    env:
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+    - name: Install dependencies
+      run: apt-get update && apt-get install -y git build-essential cmake libasio-dev python3-dev python3-setuptools
+    - uses: actions/checkout@v4
+      with:
+        submodules: recursive
+    - name: Build python package
+      run: python3 setup.py build_ext --inplace
