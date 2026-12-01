@@ -20,4 +20,3 @@
 - [ ] Ask AgileX which Tracer hardware speaks protocol V1, and its full-scale linear and angular speeds. This blocks porting Tracer V1, the `TracerRobot` wrapper class and Tracer BMS from agilexrobotics/ugv_sdk 62f4539 and e87b71c. Their version scales V1 commands against `BunkerLimits` (3.0 m/s, 2.5235 rad/s).
 - [ ] Ask AgileX which Bunker motor-reading problem agilexrobotics/ugv_sdk c2f2aa0, 3f35979 and f2704ea addressed. The three commits change the motor ID offset and actuator array size, then revert both.
 - [ ] Decide whether Bunker V1, V2 and Pro report BMS state. `include/ugv_sdk/details/robot_base/bunker_base.hpp:64-66` returns an empty state, and aacb74a records no reason. AgileX's tree reports BMS for all Bunker models.
-- [ ] Decide whether to move `include/ugv_sdk/details/interface/` to `include/ugv_sdk/interface/`. The old path is a public include path; consumers outside this repo include it directly.
