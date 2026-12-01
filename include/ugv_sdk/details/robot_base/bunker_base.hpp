@@ -82,6 +82,7 @@ class BunkerMini : public BunkerBase<ProtocolV2Parser> {
     BunkerCommonSensorState bunker_sensor;
     bunker_sensor.time_stamp = sensor.time_stamp;
     bunker_sensor.bms_basic_state = sensor.bms_basic_state;
+    bunker_sensor.bms_extend_state = sensor.bms_extend_state;
     return bunker_sensor;
   }
 };

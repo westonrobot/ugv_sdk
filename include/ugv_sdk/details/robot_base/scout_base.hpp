@@ -80,6 +80,7 @@ class ScoutBase : public AgilexBase<ParserType>, public ScoutInterface {
 
     scout_bms.time_stamp = common_sensor.time_stamp;
     scout_bms.bms_basic_state = common_sensor.bms_basic_state;
+    scout_bms.bms_extend_state = common_sensor.bms_extend_state;
 
     return scout_bms;
   }

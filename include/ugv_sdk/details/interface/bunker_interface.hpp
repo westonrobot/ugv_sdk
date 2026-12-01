@@ -36,6 +36,7 @@ struct BunkerCommonSensorState {
   SdkTimePoint time_stamp;
 
   BmsBasicMessage bms_basic_state;
+  BmsExtendedMessage bms_extend_state;
 };
 
 struct BunkerInterface {
